@@ -1,0 +1,70 @@
+{
+  "scope": "Política transversal de Conventional Commits y redacción completa de mensajes",
+  "timestamp_utc": "2026-10-14T01:46:39.569800+00:00",
+  "sha": null,
+  "baseline_fingerprint": "7dc83459ed2bffda6ba5114a482e56094ce1bc237383db5f60c8c969d1785fca",
+  "baseline_tests": 28,
+  "checks": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 TMPDIR=/tmp/opencode python3 -B .seas/tests/test_tools.py",
+      "exit_code": 0,
+      "status": "pass",
+      "tests": 34,
+      "covers": ["regla global", "16 agentes y catálogo", "skills y workflows consumidores", "mensaje de ejemplo completo", "permisos de solo lectura y restricciones de MR", "instalación fresca con la nueva skill", "regresiones de scripts existentes"]
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -B .seas/scripts/validate_package.py",
+      "exit_code": 0,
+      "status": "pass",
+      "covers": ["estructura", "frontmatter", "referencias", "sintaxis"]
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -B .seas/scripts/check_state.py",
+      "exit_code": 0,
+      "status": "pass",
+      "covers": ["estructura del estado conservado"]
+    }
+  ],
+  "skill_discovery_and_loading": "pass: la herramienta skill descubrió y cargó seas-conventional-commits en esta sesión",
+  "files_sha256": {
+    ".opencode/agents/seas-architect.md": "fc8de13d23401417a8d4c11b5b46988d205310a3a2e84315bd967310e417c272",
+    ".opencode/agents/seas-backend.md": "eee6ba3d477b0c43d11a37e333642ce70710319e12e2ff04e564d10b9eb6c707",
+    ".opencode/agents/seas-code-reviewer.md": "e78c7dfac613b34fee18eb29d0bbc54a7cba44ffb889b6ff95c16df54983869e",
+    ".opencode/agents/seas-database.md": "381df8808afa629548740603e0c8264dc2ca031fcde349908d7507e3ac56681e",
+    ".opencode/agents/seas-devops.md": "81b3779e07697d4dd24ac20c549584eafb742cf5f3b6aa5382c7a0b8049f5106",
+    ".opencode/agents/seas-engineer.md": "ac1ff2bc8ea449e0f32b674b7d73a15bdab4eb596497893290a57f3608938e62",
+    ".opencode/agents/seas-frontend.md": "fdb06fd0e7722cfcbe57b099fd4318f769dea0637bdd34a4b201323948031235",
+    ".opencode/agents/seas-integrator.md": "1d6378b7fd9f92bd1b9a26c91f59e747445e596aac16c89a692adcc5a7ed15b3",
+    ".opencode/agents/seas-maintainer.md": "92da3151a6ddfedc7719028bfa1a1945b2ce0cea6d8ef04d3ede82219f18f626",
+    ".opencode/agents/seas-maintenance-analyst.md": "424a582453614e363ab0353f911d4978f6708e88117ef52714937c165c3c27f5",
+    ".opencode/agents/seas-project-manager.md": "416f8cea13db667fb452cebc6424451966ffc72d9c09f1b6ea7c9bf8f48a1c0a",
+    ".opencode/agents/seas-repository-analyst.md": "9169d90dea408ded9f6c9607acf6e11439d2846ef89b039bb32a1fdea02fb57a",
+    ".opencode/agents/seas-requirements.md": "8dd72ed19f0be1c59f4247472d5d0f96f6a2236e9ff534a7b39135626df9c22a",
+    ".opencode/agents/seas-security-reviewer.md": "553c9f886eb5c4eab1e890962ceb6cbd062ad677819f20f2adfa6a6895bb155b",
+    ".opencode/agents/seas-technical-writer.md": "3293487197372ba5fb70299d321af2959d4ae40f7f12ea4765a32f73eb5b44de",
+    ".opencode/agents/seas-test-engineer.md": "d5f64258992a281d370f87a5217698b514f0db4ebde1e3c1c30eadaded6a328c",
+    ".opencode/skills/seas-conventional-commits/SKILL.md": "aedf31e1c19a482d2f1d223d628649f5e9e4f354d6517b5e32d5ec41bc4441bf",
+    ".opencode/skills/seas-gitflow/SKILL.md": "11baf4d4b7f555c7bbc7d8615b25acdd3264025491ef2964f660284c021e9603",
+    ".opencode/skills/seas-gitlab-merge-request/SKILL.md": "2fc08ea347f1ec1b7fd98768221b9fd5093c878beef0593bb944ece31b380455",
+    ".opencode/skills/seas-implementation/SKILL.md": "a9c6502097d939b3956646c33e52782c1fb9b168fc12c6b264709230392fecff",
+    ".opencode/skills/seas-maintenance/SKILL.md": "13db94e3afcf7867088f8c73b6a76d9e9185291a19bfb510b0ee8f6ac32ee82e",
+    ".opencode/skills/seas-release-management/SKILL.md": "98a2539c194aefec49daee5671eecad2bb11bc17de1470387884637a7957dc10",
+    ".seas/catalog.json": "ae2ee237fdd662091e712e0ddd4797c18917394869c861362d48e2063d6e7b23",
+    ".seas/tests/test_tools.py": "b32d6bb327e7592320617df447b74ca2d8b67ea0eafd7c75a5a97fc95b684874",
+    ".seas/workflows/implement-task.md": "a0dcb62036b3cc2177f9cd636efbff4fe81f6e4dc5ee85f940b33c89bf70a015",
+    ".seas/workflows/maintenance.md": "440e9dda2281460557777ba065c8a22f1d64e1f3a7d3cc3d3c74fff6a113e872",
+    ".seas/workflows/merge-request.md": "130841107e65c76ca4f0b3c706b14d16dec30b8bb960dc8c02d99bf6d07b7699",
+    ".seas/workflows/release.md": "60d9a021581aa0b83895ef263cf0c519b3519eca7562c58e43aba77985a50b66",
+    "AGENTS.md": "737b93dd8c1866ec2062e079a32bf6a7ddd594286ba6d74ecf07eeb721e99ac4",
+    "README.md": "32f11f4626ff67d3772ee1ef5b83c588ed4e3c798d4e4f8c5e46f4185c463200",
+    "docs/EXTENDING.md": "c16ca91f1e536ecaa36d2d920fab0b9284c262b97addbde3a7eed0203d7e7a64"
+  },
+  "limitations": [
+    "No se creó ningún commit en este checkout, no se publicó ni fusionó y no se modificó el backlog.",
+    "Los commits de prueba solo existen en repositorios temporales locales; el fixture vacío sigue siendo un caso negativo, no un flujo autorizado para MR.",
+    "Las pruebas de la política verifican cobertura estructural e instrucciones, no la corrección de respuestas futuras del modelo.",
+    "Redacción y ejecución end-to-end en una tarea real, revisión independiente, GitLab y pipeline: not_run.",
+    "Build/lint de aplicación: not_run; comandos no configurados.",
+    "Todos los archivos estaban sin seguimiento al comenzar; git diff --check salió 0, pero no valida ese contenido no versionado."
+  ]
+}

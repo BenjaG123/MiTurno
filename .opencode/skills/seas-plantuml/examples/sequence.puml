@@ -1,0 +1,10 @@
+@startuml
+title Consulta de información
+actor Usuario
+participant Aplicacion
+database Datos
+Usuario -> Aplicacion: Consultar
+Aplicacion -> Datos: Buscar
+Datos --> Aplicacion: Resultado
+Aplicacion --> Usuario: Mostrar resultado
+@enduml

@@ -1,0 +1,81 @@
+{
+  "timestamp": "2026-10-20T19:43:39.673861+00:00",
+  "command": "doctor",
+  "script_sha256": "0b6fa81dca3cedfe98377e254fae78bc57091338e683dd0aa5a3210a31bd4771",
+  "status": "pass",
+  "inputs": [],
+  "outputs": [],
+  "engine_calls": [
+    {
+      "argv": [
+        "/usr/bin/java",
+        "-Xmx512m",
+        "-Djava.awt.headless=true",
+        "-Dfile.encoding=UTF-8",
+        "-Dsun.stdout.encoding=UTF-8",
+        "-Dstdout.encoding=UTF-8",
+        "-DPLANTUML_SECURITY_PROFILE=SANDBOX",
+        "-jar",
+        "/tmp/opencode/plantuml-1.2026.9.jar",
+        "-version"
+      ],
+      "profile": "SANDBOX"
+    },
+    {
+      "argv": [
+        "/usr/bin/java",
+        "-Xmx512m",
+        "-Djava.awt.headless=true",
+        "-Dfile.encoding=UTF-8",
+        "-Dsun.stdout.encoding=UTF-8",
+        "-Dstdout.encoding=UTF-8",
+        "-DPLANTUML_SECURITY_PROFILE=SANDBOX",
+        "-jar",
+        "/tmp/opencode/plantuml-1.2026.9.jar",
+        "-charset",
+        "UTF-8",
+        "-checkonly",
+        "/tmp/opencode/seas-plantuml-check-uvih1igd/diagram.puml"
+      ],
+      "profile": "SANDBOX"
+    },
+    {
+      "argv": [
+        "/usr/bin/java",
+        "-Xmx512m",
+        "-Djava.awt.headless=true",
+        "-Dfile.encoding=UTF-8",
+        "-Dsun.stdout.encoding=UTF-8",
+        "-Dstdout.encoding=UTF-8",
+        "-DPLANTUML_SECURITY_PROFILE=SANDBOX",
+        "-jar",
+        "/tmp/opencode/plantuml-1.2026.9.jar",
+        "-charset",
+        "UTF-8",
+        "-tpng",
+        "-pipe"
+      ],
+      "profile": "SANDBOX"
+    },
+    {
+      "argv": [
+        "/usr/bin/java",
+        "-Xmx512m",
+        "-Djava.awt.headless=true",
+        "-Dfile.encoding=UTF-8",
+        "-Dsun.stdout.encoding=UTF-8",
+        "-Dstdout.encoding=UTF-8",
+        "-DPLANTUML_SECURITY_PROFILE=SANDBOX",
+        "-jar",
+        "/tmp/opencode/plantuml-1.2026.9.jar",
+        "-charset",
+        "UTF-8",
+        "-tsvg",
+        "-pipe"
+      ],
+      "profile": "SANDBOX"
+    }
+  ],
+  "plantuml_version": "1.2026.9",
+  "graphviz": "/usr/bin/dot"
+}

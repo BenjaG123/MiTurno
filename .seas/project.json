@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": "Completar con el nombre del proyecto",
+  "stack": [],
+  "git": {
+    "strategy": "gitflow",
+    "remote": "origin",
+    "main_branch": "main",
+    "integration_branch": "develop",
+    "feature_prefix": "feature/",
+    "hotfix_prefix": "hotfix/"
+  },
+  "execution": {
+    "iteration_capacity": 8,
+    "max_iterations_per_run": 3,
+    "max_rework_cycles": 2,
+    "max_parallel_writers": 1
+  },
+  "quality": {
+    "integration_required": true,
+    "required_gates": [
+      "acceptance",
+      "build",
+      "tests",
+      "review",
+      "documentation",
+      "integration"
+    ],
+    "security_required_when": [
+      "auth",
+      "permissions",
+      "external-input",
+      "secrets",
+      "dependencies"
+    ]
+  },
+  "commands": {
+    "build": null,
+    "test": null,
+    "lint": null
+  },
+  "confirmed_decisions": []
+}

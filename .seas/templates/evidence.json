@@ -1,0 +1,16 @@
+{
+  "task_id": "T-001",
+  "timestamp_utc": "COMPLETAR",
+  "sha": "COMPLETAR",
+  "diff_fingerprint": "COMPLETAR",
+  "command": [
+    "COMPLETAR"
+  ],
+  "exit_code": null,
+  "status": "not_run",
+  "acceptance_ids": [
+    "AC-001"
+  ],
+  "log_path": null,
+  "limitations": []
+}

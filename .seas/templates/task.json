@@ -1,0 +1,33 @@
+{
+  "id": "T-001",
+  "title": "Título concreto",
+  "requirements": [
+    "RF-001"
+  ],
+  "acceptance": [
+    {
+      "id": "AC-001",
+      "description": "Resultado observable"
+    }
+  ],
+  "priority": "P1",
+  "prioritization": {
+    "business_value": 3,
+    "urgency": 3,
+    "risk_reduction": 3,
+    "size": 3,
+    "reason": "Justificación con fuente"
+  },
+  "depends_on": [],
+  "owner": "seas-backend",
+  "files": [
+    "api/"
+  ],
+  "status": "draft",
+  "iteration": null,
+  "evidence": [],
+  "gates": {},
+  "merge_request": null,
+  "integrated_sha": null,
+  "risk_tags": []
+}

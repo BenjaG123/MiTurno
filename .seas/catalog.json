@@ -1,0 +1,347 @@
+{
+  "version": "1.0.0",
+  "opencode_target": "v2",
+  "agents": [
+    {
+      "id": "seas-project-manager",
+      "mode": "primary",
+      "title": "Project manager",
+      "phase": "SDLC completo",
+      "skills": [
+        "seas-conventional-commits",
+        "seas-backlog-planning",
+        "seas-iteration-management",
+        "seas-quality-gates",
+        "seas-traceability",
+        "seas-context-handoff"
+      ],
+      "readonly": false
+    },
+    {
+      "id": "seas-engineer",
+      "mode": "primary",
+      "title": "Ingeniero de software",
+      "phase": "Develop y Test",
+      "skills": [
+        "seas-conventional-commits",
+        "seas-implementation",
+        "seas-test-design",
+        "seas-code-review",
+        "seas-gitflow",
+        "seas-context-handoff"
+      ],
+      "readonly": false
+    },
+    {
+      "id": "seas-maintainer",
+      "mode": "primary",
+      "title": "Responsable de mantenimiento",
+      "phase": "Maintenance",
+      "skills": [
+        "seas-conventional-commits",
+        "seas-maintenance",
+        "seas-test-design",
+        "seas-iteration-management",
+        "seas-context-handoff"
+      ],
+      "readonly": false
+    },
+    {
+      "id": "seas-integrator",
+      "mode": "primary",
+      "title": "Integrador",
+      "phase": "Test e integración",
+      "skills": [
+        "seas-conventional-commits",
+        "seas-gitflow",
+        "seas-gitlab-merge-request",
+        "seas-quality-gates",
+        "seas-release-management",
+        "seas-context-handoff"
+      ],
+      "readonly": false
+    },
+    {
+      "id": "seas-requirements",
+      "mode": "subagent",
+      "title": "Analista de requisitos",
+      "phase": "Requirement",
+      "skills": [
+        "seas-conventional-commits",
+        "seas-requirements-analysis",
+        "seas-use-cases",
+        "seas-plantuml",
+        "seas-traceability"
+      ],
+      "readonly": false
+    },
+    {
+      "id": "seas-architect",
+      "mode": "subagent",
+      "title": "Arquitecto",
+      "phase": "Design",
+      "skills": [
+        "seas-conventional-commits",
+        "seas-architecture-design",
+        "seas-plantuml",
+        "seas-api-contracts",
+        "seas-quality-scenarios"
+      ],
+      "readonly": false
+    },
+    {
+      "id": "seas-backend",
+      "mode": "subagent",
+      "title": "Desarrollador backend",
+      "phase": "Develop",
+      "skills": [
+        "seas-conventional-commits",
+        "seas-implementation",
+        "seas-api-contracts",
+        "seas-test-design"
+      ],
+      "readonly": false
+    },
+    {
+      "id": "seas-frontend",
+      "mode": "subagent",
+      "title": "Desarrollador frontend",
+      "phase": "Develop",
+      "skills": [
+        "seas-conventional-commits",
+        "seas-implementation",
+        "seas-api-contracts",
+        "seas-test-design"
+      ],
+      "readonly": false
+    },
+    {
+      "id": "seas-database",
+      "mode": "subagent",
+      "title": "Ingeniero de datos",
+      "phase": "Design y Develop",
+      "skills": [
+        "seas-conventional-commits",
+        "seas-database-migrations",
+        "seas-plantuml",
+        "seas-implementation",
+        "seas-test-design"
+      ],
+      "readonly": false
+    },
+    {
+      "id": "seas-test-engineer",
+      "mode": "subagent",
+      "title": "Ingeniero de pruebas",
+      "phase": "Test",
+      "skills": [
+        "seas-conventional-commits",
+        "seas-test-design",
+        "seas-quality-gates",
+        "seas-traceability"
+      ],
+      "readonly": false
+    },
+    {
+      "id": "seas-code-reviewer",
+      "mode": "subagent",
+      "title": "Revisor de código",
+      "phase": "Test",
+      "skills": [
+        "seas-conventional-commits",
+        "seas-code-review",
+        "seas-quality-gates"
+      ],
+      "readonly": true
+    },
+    {
+      "id": "seas-security-reviewer",
+      "mode": "subagent",
+      "title": "Revisor de seguridad",
+      "phase": "Requirement a Maintenance",
+      "skills": [
+        "seas-conventional-commits",
+        "seas-security-assessment",
+        "seas-quality-gates"
+      ],
+      "readonly": true
+    },
+    {
+      "id": "seas-devops",
+      "mode": "subagent",
+      "title": "Ingeniero DevOps",
+      "phase": "Develop, Test y Maintenance",
+      "skills": [
+        "seas-conventional-commits",
+        "seas-gitlab-ci",
+        "seas-release-management",
+        "seas-quality-gates"
+      ],
+      "readonly": false
+    },
+    {
+      "id": "seas-technical-writer",
+      "mode": "subagent",
+      "title": "Documentador",
+      "phase": "SDLC completo",
+      "skills": [
+        "seas-conventional-commits",
+        "seas-documentation",
+        "seas-plantuml",
+        "seas-traceability"
+      ],
+      "readonly": false
+    },
+    {
+      "id": "seas-maintenance-analyst",
+      "mode": "subagent",
+      "title": "Analista de mantenimiento",
+      "phase": "Maintenance",
+      "skills": [
+        "seas-conventional-commits",
+        "seas-maintenance",
+        "seas-risk-tracking"
+      ],
+      "readonly": true
+    },
+    {
+      "id": "seas-repository-analyst",
+      "mode": "subagent",
+      "title": "Explorador de repositorio",
+      "phase": "SDLC completo",
+      "skills": [
+        "seas-conventional-commits",
+        "seas-repository-discovery",
+        "seas-risk-tracking"
+      ],
+      "readonly": true
+    }
+  ],
+  "skills": [
+    "seas-conventional-commits",
+    "seas-repository-discovery",
+    "seas-requirements-analysis",
+    "seas-use-cases",
+    "seas-traceability",
+    "seas-backlog-planning",
+    "seas-iteration-management",
+    "seas-architecture-design",
+    "seas-plantuml",
+    "seas-quality-scenarios",
+    "seas-api-contracts",
+    "seas-implementation",
+    "seas-database-migrations",
+    "seas-test-design",
+    "seas-code-review",
+    "seas-security-assessment",
+    "seas-quality-gates",
+    "seas-gitflow",
+    "seas-gitlab-merge-request",
+    "seas-gitlab-ci",
+    "seas-release-management",
+    "seas-maintenance",
+    "seas-documentation",
+    "seas-risk-tracking",
+    "seas-context-handoff"
+  ],
+  "commands": [
+    {
+      "id": "seas-diagram",
+      "agent": "seas-project-manager",
+      "workflow": "diagram"
+    },
+    {
+      "id": "seas-init",
+      "agent": "seas-project-manager",
+      "workflow": "bootstrap"
+    },
+    {
+      "id": "seas-requirements",
+      "agent": "seas-project-manager",
+      "workflow": "requirements"
+    },
+    {
+      "id": "seas-design",
+      "agent": "seas-project-manager",
+      "workflow": "design"
+    },
+    {
+      "id": "seas-plan",
+      "agent": "seas-project-manager",
+      "workflow": "planning"
+    },
+    {
+      "id": "seas-iterate",
+      "agent": "seas-project-manager",
+      "workflow": "iteration"
+    },
+    {
+      "id": "seas-run",
+      "agent": "seas-project-manager",
+      "workflow": "delivery"
+    },
+    {
+      "id": "seas-task",
+      "agent": "seas-engineer",
+      "workflow": "implement-task"
+    },
+    {
+      "id": "seas-test",
+      "agent": "seas-project-manager",
+      "workflow": "testing"
+    },
+    {
+      "id": "seas-review",
+      "agent": "seas-integrator",
+      "workflow": "review"
+    },
+    {
+      "id": "seas-mr",
+      "agent": "seas-integrator",
+      "workflow": "merge-request"
+    },
+    {
+      "id": "seas-ci",
+      "agent": "seas-project-manager",
+      "workflow": "gitlab-ci"
+    },
+    {
+      "id": "seas-maintain",
+      "agent": "seas-maintainer",
+      "workflow": "maintenance"
+    },
+    {
+      "id": "seas-release",
+      "agent": "seas-integrator",
+      "workflow": "release"
+    },
+    {
+      "id": "seas-status",
+      "agent": "seas-project-manager",
+      "workflow": "status"
+    },
+    {
+      "id": "seas-resume",
+      "agent": "seas-project-manager",
+      "workflow": "resume"
+    }
+  ],
+  "workflows": [
+    "diagram",
+    "bootstrap",
+    "requirements",
+    "design",
+    "planning",
+    "iteration",
+    "delivery",
+    "implement-task",
+    "testing",
+    "review",
+    "merge-request",
+    "gitlab-ci",
+    "maintenance",
+    "release",
+    "status",
+    "resume"
+  ]
+}

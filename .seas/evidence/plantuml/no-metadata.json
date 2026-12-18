@@ -1,0 +1,50 @@
+{
+  "timestamp": "2026-10-20T19:44:00.238070+00:00",
+  "command": "extract",
+  "script_sha256": "0b6fa81dca3cedfe98377e254fae78bc57091338e683dd0aa5a3210a31bd4771",
+  "status": "fail",
+  "inputs": [
+    {
+      "path": "/home/oancan/Workspace/gl/as/seas/.seas/evidence/plantuml/reference-without-metadata.png",
+      "sha256": "c80839fde2795c5dbf866bb2153815a614a17dfdb233d53fc6cd5e13739342a9"
+    }
+  ],
+  "outputs": [],
+  "engine_calls": [
+    {
+      "argv": [
+        "/usr/bin/java",
+        "-Xmx512m",
+        "-Djava.awt.headless=true",
+        "-Dfile.encoding=UTF-8",
+        "-Dsun.stdout.encoding=UTF-8",
+        "-Dstdout.encoding=UTF-8",
+        "-DPLANTUML_SECURITY_PROFILE=SANDBOX",
+        "-jar",
+        "/tmp/opencode/plantuml-1.2026.9.jar",
+        "-version"
+      ],
+      "profile": "SANDBOX"
+    },
+    {
+      "argv": [
+        "/usr/bin/java",
+        "-Xmx512m",
+        "-Djava.awt.headless=true",
+        "-Dfile.encoding=UTF-8",
+        "-Dsun.stdout.encoding=UTF-8",
+        "-Dstdout.encoding=UTF-8",
+        "-DPLANTUML_SECURITY_PROFILE=ALLOWLIST",
+        "-Dplantuml.allowlist.path=/tmp/opencode/seas-plantuml-extract-arvjz_3b",
+        "-jar",
+        "/tmp/opencode/plantuml-1.2026.9.jar",
+        "-metadata",
+        "/tmp/opencode/seas-plantuml-extract-arvjz_3b/image.png"
+      ],
+      "profile": "ALLOWLIST"
+    }
+  ],
+  "plantuml_version": "1.2026.9",
+  "graphviz": "/usr/bin/dot",
+  "reason": "Sin fuente PlantUML recuperable: requiere interpretación visual con un modelo compatible"
+}

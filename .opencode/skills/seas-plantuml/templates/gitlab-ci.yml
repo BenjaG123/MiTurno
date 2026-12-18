@@ -1,0 +1,24 @@
+# Plantilla opcional: incluir con include:local en el pipeline del proyecto.
+# Requiere stage test (adaptar si el proyecto usa otro) y runner con red para paquetes.
+# No configura workflow global ni ejecuta publicación/despliegue.
+seas:diagrams:
+  stage: test
+  image: python:3.12-bookworm
+  interruptible: true
+  cache: []
+  before_script:
+    - apt-get update
+    - apt-get install -y --no-install-recommends default-jre-headless graphviz curl ca-certificates
+    - curl --fail --location --output /tmp/plantuml.jar https://repo.maven.apache.org/maven2/net/sourceforge/plantuml/plantuml/1.2026.9/plantuml-1.2026.9.jar
+    - echo '96ace11f947a04a4320a413a0a2c6bad8b87daaac1869fe51e82622d812fe13c  /tmp/plantuml.jar' | sha256sum --check
+  script:
+    - python3 .opencode/skills/seas-plantuml/scripts/plantuml.py check .seas/design .seas/requirements --jar /tmp/plantuml.jar --report reports/diagrams.json
+  rules:
+    - exists:
+        - .seas/design/**/*.puml
+        - .seas/requirements/**/*.puml
+  artifacts:
+    when: always
+    expire_in: 7 days
+    paths:
+      - reports/diagrams.json

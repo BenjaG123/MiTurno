@@ -1,0 +1,131 @@
+{
+  "date": "2026-10-20",
+  "scope": "Skill seas-plantuml, render local, reconstrucción desde imágenes e integración SEAS",
+  "base_sha": "1b3f897b4ed402edc253375bccf2aed2441be20a",
+  "branch": "develop",
+  "delivery": "implemented_locally_pending_independent_review_and_integration",
+  "tested_snapshot": {
+    "sha256": "7dc2ed2f976f463c86cc5fc2e7d26c466a52e961410197b2879e1175b32b762c",
+    "files": 114,
+    "algorithm": "SHA256 del UTF-8 concatenado de lineas path + NUL + SHA256(bytes) + LF, ordenadas por path POSIX relativo; archivos regulares en .opencode y .seas, excluyendo .seas/evidence, .seas/state/checkpoint.md, __pycache__ y .pyc",
+    "tracked_diff_sha256_at_test": "02bfeb8c13675e35e8d428c9f30ec89b67d741744cf1f9256ae888d9ac1afc7b",
+    "tracked_diff_note": "git diff --binary HEAD al ejecutar las pruebas; no incluye archivos nuevos. La huella tested_snapshot sí incluye fuentes nuevas y es la identidad de pruebas. Documentación/evidencia/manifiesto posteriores no forman parte de ese diff."
+  },
+  "engine": {
+    "version": "1.2026.9",
+    "jar": "/tmp/opencode/plantuml-1.2026.9.jar",
+    "jar_sha256": "96ace11f947a04a4320a413a0a2c6bad8b87daaac1869fe51e82622d812fe13c",
+    "download_integrity": "Contrastado con .sha512 publicado en Maven Central antes de ejecutar",
+    "system_version": "1.2020.02 (rechazada, no modificada)",
+    "java": "21.0.12.1+1-1-24.04.4-Ubuntu",
+    "graphviz": "2.43.0",
+    "script_sha256": "0b6fa81dca3cedfe98377e254fae78bc57091338e683dd0aa5a3210a31bd4771",
+    "tests_sha256": "3913bac8262222bd667a687fe0fadfcb379bf0a3a6adf4d6dbe488914e6a5b4b"
+  },
+  "checks": [
+    {
+      "command": "env LC_ALL=C PLANTUML_TEST_JAR=/tmp/opencode/plantuml-1.2026.9.jar python3 -m unittest discover -s .seas/tests -v",
+      "exit_code": 0,
+      "status": "pass",
+      "tests": 73,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 16.212,
+      "coverage": "18 nuevas, incluidas 4 de motor real; 55 regresiones existentes, incluida instalación fresca y colisiones"
+    },
+    {
+      "command": "python3 .seas/scripts/validate_package.py",
+      "exit_code": 0,
+      "status": "pass",
+      "coverage": "Estructura/frontmatter/referencias y parseo JSON/Python/YAML; no certifica runtime"
+    },
+    {
+      "command": "python3 .seas/scripts/check_state.py",
+      "exit_code": 0,
+      "status": "pass",
+      "coverage": "Backlog vacío conservado; ninguna tarea inventada o marcada done"
+    },
+    {
+      "command": "python3 .opencode/skills/seas-plantuml/scripts/plantuml.py doctor --jar /tmp/opencode/plantuml-1.2026.9.jar --report .seas/evidence/plantuml/doctor.json",
+      "exit_code": 0,
+      "status": "pass",
+      "evidence": "plantuml/doctor.json"
+    },
+    {
+      "command": "python3 .opencode/skills/seas-plantuml/scripts/plantuml.py render .opencode/skills/seas-plantuml/examples/sequence.puml --jar /tmp/opencode/plantuml-1.2026.9.jar --output-dir .seas/evidence/plantuml/render --report .seas/evidence/plantuml/render.json",
+      "exit_code": 0,
+      "status": "pass",
+      "evidence": "plantuml/render.json"
+    },
+    {
+      "command": "python3 .opencode/skills/seas-plantuml/scripts/plantuml.py extract .seas/evidence/plantuml/reference-without-metadata.png --jar /tmp/opencode/plantuml-1.2026.9.jar --output .seas/evidence/plantuml/unavailable.puml --report .seas/evidence/plantuml/no-metadata.json",
+      "exit_code": 3,
+      "status": "expected_negative",
+      "evidence": "plantuml/no-metadata.json",
+      "note": "El informe del intento conserva fail; no se creó unavailable.puml. Se pasó explícitamente a reconstrucción visual."
+    },
+    {
+      "command": "python3 .opencode/skills/seas-plantuml/scripts/plantuml.py render .seas/evidence/plantuml/reconstructed.puml --jar /tmp/opencode/plantuml-1.2026.9.jar --output-dir .seas/evidence/plantuml/reconstructed --report .seas/evidence/plantuml/reconstructed.json",
+      "exit_code": 0,
+      "status": "pass",
+      "evidence": "plantuml/reconstructed.json"
+    }
+  ],
+  "visual_smoke": {
+    "status": "pass",
+    "method": "Lectura visual con herramienta read de reference-without-metadata.png y del PNG reconstruido; ejemplo sintético conocido, no prueba ciega ni evaluación general del modelo",
+    "fixture_creation": "Se eliminaron chunks tEXt/iTXt/zTXt del PNG de ejemplo conservando los píxeles; extract devolvió 3",
+    "observed": "Título Consulta de información; Usuario, Aplicacion y Datos; mensajes Consultar, Buscar, Resultado y Mostrar resultado con sus direcciones",
+    "uncertainties": [],
+    "limit": "No garantiza reproducción exacta ni reconstrucción correcta de imágenes arbitrarias"
+  },
+  "historical_runs": [
+    {
+      "command": "python3 -m unittest discover -s .seas/tests -v",
+      "base_sha": "1b3f897b4ed402edc253375bccf2aed2441be20a",
+      "status": "fail",
+      "exit_code": 1,
+      "tests": 55,
+      "failures": 1,
+      "reason": "test_push_options_failure_is_not_reported_as_success compara stderr inglés y Git respondió en español"
+    },
+    {
+      "command": "env LC_ALL=C python3 -m unittest discover -s .seas/tests -v",
+      "base_sha": "1b3f897b4ed402edc253375bccf2aed2441be20a",
+      "status": "pass",
+      "exit_code": 0,
+      "tests": 55,
+      "failures": 0
+    },
+    {
+      "status": "fail",
+      "exit_code": 1,
+      "tests": 18,
+      "failures": 2,
+      "reason": "Primera ejecución exploratoria: acentos perdidos en stdout Java con LC_ALL=C y fixture de sintaxis que PlantUML aceptaba legítimamente",
+      "resolution": "UTF-8 fijado en JVM/stdout y fixture inválido documentado participant aass; posteriores 18 y 73 pruebas pass",
+      "snapshot": null,
+      "limit": "No se capturó huella del snapshot exploratorio; no se usa como evidencia de la versión final"
+    }
+  ],
+  "gates": {
+    "local_tests": "pass",
+    "local_structure": "pass",
+    "semantic_visual_fixture": "pass",
+    "security_self_assessment": "pass",
+    "independent_review": "not_run",
+    "dependency_vulnerability_scan": "not_run",
+    "runtime_skill_load": "pass",
+    "runtime_command_workflow": "not_run",
+    "gitlab_ci_lint": "not_run",
+    "gitlab_pipeline": "not_run",
+    "integration": "not_run"
+  },
+  "limitations": [
+    "No commit, push, MR, merge ni despliegue",
+    "Sin configurar modelo/proveedor ni ampliar permisos",
+    "JAR temporal no empaquetado ni instalado globalmente",
+    "Plantilla CI opcional, no pipeline raíz reemplazado",
+    "Autoevaluación de seguridad no equivale a revisión independiente"
+  ]
+}
