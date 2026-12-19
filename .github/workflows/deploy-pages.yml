@@ -34,14 +34,17 @@ jobs:
       - name: Compilar Web
         run: flutter build web --release --base-href "/miturno/"
 
-      - name: Anexar listeners de push al service worker
+      - name: Preparar service worker de push
         shell: bash
         run: |
+          # Garantiza que push-sw.js llegue al artefacto desplegado aunque la
+          # copia automática de Flutter cambie entre versiones.
+          cp web/push-sw.js build/web/push-sw.js
           if [ -f build/web/flutter_service_worker.js ]; then
             cat web/push-sw.js >> build/web/flutter_service_worker.js
-          else
-            cp web/push-sw.js build/web/push-sw.js
           fi
+          test -f build/web/push-sw.js
+          echo "push-sw.js presente en build/web"
 
       - uses: actions/upload-pages-artifact@v3
         with:
