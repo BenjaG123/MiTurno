@@ -34,6 +34,34 @@ jobs:
       - name: Compilar Web
         run: flutter build web --release --base-href "/MiTurno/"
 
+      - name: Inyectar configuración de avisos
+        shell: bash
+        env:
+          VAPID_PUBLIC_KEY: ${{ vars.VAPID_PUBLIC_KEY }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+        run: |
+          set -euo pipefail
+          for name in VAPID_PUBLIC_KEY SUPABASE_URL SUPABASE_ANON_KEY; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::La variable $name no está definida o está vacía"
+              exit 1
+            fi
+          done
+
+          # Escapa los caracteres especiales de sed en el texto de reemplazo.
+          escape_sed() { printf '%s' "$1" | sed -e 's/[\\&|]/\\&/g'; }
+
+          sed -i "s|TU_VAPID_PUBLIC_KEY|$(escape_sed "$VAPID_PUBLIC_KEY")|g" build/web/index.html
+          sed -i "s|https://TU_PROYECTO.supabase.co|$(escape_sed "$SUPABASE_URL")|g" build/web/index.html
+          sed -i "s|TU_SUPABASE_ANON_KEY|$(escape_sed "$SUPABASE_ANON_KEY")|g" build/web/index.html
+
+          if grep -qE 'TU_VAPID_PUBLIC_KEY|TU_SUPABASE_ANON_KEY|TU_PROYECTO\.supabase\.co' build/web/index.html; then
+            echo "::error::Quedaron placeholders sin reemplazar en build/web/index.html"
+            exit 1
+          fi
+          echo "Configuración de avisos inyectada"
+
       - name: Preparar service worker de push
         shell: bash
         run: |
