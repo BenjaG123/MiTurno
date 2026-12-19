@@ -32,7 +32,7 @@ jobs:
         run: flutter pub get
 
       - name: Compilar Web
-        run: flutter build web --release --base-href "/miturno/"
+        run: flutter build web --release --base-href "/MiTurno/"
 
       - name: Preparar service worker de push
         shell: bash
