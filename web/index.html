@@ -46,9 +46,10 @@
     #mt-push-button {
       position: fixed;
       left: 50%;
-      bottom: 16px;
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
       transform: translateX(-50%);
       z-index: 1000;
+      display: none;
       width: calc(100% - 32px);
       max-width: 380px;
       padding: 16px 24px;
@@ -61,6 +62,10 @@
       text-align: center;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
       cursor: pointer;
+    }
+
+    #mt-push-button.mt-visible {
+      display: block;
     }
 
     #mt-push-modal {
@@ -337,6 +342,25 @@
           : 'Activar avisos';
       }
 
+      // La app dibuja el configurador en canvas: su botón "Guardar jornada"
+      // solo es detectable si el usuario habilitó la semántica accesible.
+      function configuratorSaveVisible() {
+        var nodes = document.querySelectorAll('flt-semantics[aria-label]');
+        for (var i = 0; i < nodes.length; i++) {
+          if (nodes[i].getAttribute('aria-label').indexOf('Guardar jornada') !== -1) {
+            return true;
+          }
+        }
+        return false;
+      }
+
+      // El botón flotante solo se muestra cuando hay una jornada válida
+      // guardada por la app y el configurador no está mostrando su guardado.
+      function refreshPushButtonVisibility() {
+        var visible = readShiftConfig() !== null && !configuratorSaveVisible();
+        button.classList.toggle('mt-visible', visible);
+      }
+
       function openModal() {
         refreshShiftStatus();
         setStatus('');
@@ -450,6 +474,12 @@
       });
 
       refreshButton();
+      refreshPushButtonVisibility();
+      window.addEventListener('storage', refreshPushButtonVisibility);
+      // shared_preferences escribe en la misma pestaña, y eso no dispara
+      // "storage": se sondea para mostrar el botón en cuanto se guarda la
+      // jornada y ocultarlo si el configurador vuelve a mostrarse.
+      setInterval(refreshPushButtonVisibility, 1000);
     })();
   </script>
 </body>
