@@ -1,0 +1,58 @@
+name: Deploy PWA a GitHub Pages
+
+# Compila la PWA de miturno y la publica en GitHub Pages.
+# Los listeners de push se anexan al service worker de Flutter para que los
+# eventos push lleguen al SW que controla la página.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Dependencias
+        run: flutter pub get
+
+      - name: Compilar Web
+        run: flutter build web --release --base-href "/miturno/"
+
+      - name: Anexar listeners de push al service worker
+        shell: bash
+        run: |
+          if [ -f build/web/flutter_service_worker.js ]; then
+            cat web/push-sw.js >> build/web/flutter_service_worker.js
+          else
+            cp web/push-sw.js build/web/push-sw.js
+          fi
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

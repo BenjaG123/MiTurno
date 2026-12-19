@@ -1,0 +1,95 @@
+{
+  "timestamp": "2026-10-20T19:44:11.622797+00:00",
+  "command": "render",
+  "script_sha256": "0b6fa81dca3cedfe98377e254fae78bc57091338e683dd0aa5a3210a31bd4771",
+  "status": "pass",
+  "inputs": [
+    {
+      "path": "/home/oancan/Workspace/gl/as/seas/.seas/evidence/plantuml/reconstructed.puml",
+      "sha256": "a03088957dffaad0f891b79bada94d9ba01a559d6412b3ad57e46bba10a47dcc"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "/home/oancan/Workspace/gl/as/seas/.seas/evidence/plantuml/reconstructed/reconstructed.png",
+      "sha256": "f09ba2f638419cd56cedb005144c385bcc716324159f3102f1e677fb5fbc59e2"
+    },
+    {
+      "path": "/home/oancan/Workspace/gl/as/seas/.seas/evidence/plantuml/reconstructed/reconstructed.svg",
+      "sha256": "24f539e505673d80dc75a6686eacb2ec034232c02f0755ba6c8a7b63078bcc63"
+    }
+  ],
+  "engine_calls": [
+    {
+      "argv": [
+        "/usr/bin/java",
+        "-Xmx512m",
+        "-Djava.awt.headless=true",
+        "-Dfile.encoding=UTF-8",
+        "-Dsun.stdout.encoding=UTF-8",
+        "-Dstdout.encoding=UTF-8",
+        "-DPLANTUML_SECURITY_PROFILE=SANDBOX",
+        "-jar",
+        "/tmp/opencode/plantuml-1.2026.9.jar",
+        "-version"
+      ],
+      "profile": "SANDBOX"
+    },
+    {
+      "argv": [
+        "/usr/bin/java",
+        "-Xmx512m",
+        "-Djava.awt.headless=true",
+        "-Dfile.encoding=UTF-8",
+        "-Dsun.stdout.encoding=UTF-8",
+        "-Dstdout.encoding=UTF-8",
+        "-DPLANTUML_SECURITY_PROFILE=SANDBOX",
+        "-jar",
+        "/tmp/opencode/plantuml-1.2026.9.jar",
+        "-charset",
+        "UTF-8",
+        "-checkonly",
+        "/tmp/opencode/seas-plantuml-check-x5cxfd8_/diagram.puml"
+      ],
+      "profile": "SANDBOX"
+    },
+    {
+      "argv": [
+        "/usr/bin/java",
+        "-Xmx512m",
+        "-Djava.awt.headless=true",
+        "-Dfile.encoding=UTF-8",
+        "-Dsun.stdout.encoding=UTF-8",
+        "-Dstdout.encoding=UTF-8",
+        "-DPLANTUML_SECURITY_PROFILE=SANDBOX",
+        "-jar",
+        "/tmp/opencode/plantuml-1.2026.9.jar",
+        "-charset",
+        "UTF-8",
+        "-tpng",
+        "-pipe"
+      ],
+      "profile": "SANDBOX"
+    },
+    {
+      "argv": [
+        "/usr/bin/java",
+        "-Xmx512m",
+        "-Djava.awt.headless=true",
+        "-Dfile.encoding=UTF-8",
+        "-Dsun.stdout.encoding=UTF-8",
+        "-Dstdout.encoding=UTF-8",
+        "-DPLANTUML_SECURITY_PROFILE=SANDBOX",
+        "-jar",
+        "/tmp/opencode/plantuml-1.2026.9.jar",
+        "-charset",
+        "UTF-8",
+        "-tsvg",
+        "-pipe"
+      ],
+      "profile": "SANDBOX"
+    }
+  ],
+  "plantuml_version": "1.2026.9",
+  "graphviz": "/usr/bin/dot"
+}
