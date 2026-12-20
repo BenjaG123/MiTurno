@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../app/shift_theme.dart';
+import '../../../core/platform/configurator_flag.dart';
 import '../../calendar_view/presentation/calendar_formatters.dart';
 import '../domain/calendar_date.dart';
 import '../domain/scheduled_day.dart';
@@ -104,6 +105,9 @@ class _PatternConfiguratorScreenState
   @override
   void initState() {
     super.initState();
+    // Mientras el configurador/editor esté montado, el botón flotante de
+    // avisos del Web se oculta para no tapar «Guardar jornada».
+    setConfiguratorOpenFlag(true);
     final initial = widget.initialPattern;
     _anchorDate = normalizeToUtcDate(
       initial?.anchorDate ?? widget.clock(),
@@ -133,6 +137,7 @@ class _PatternConfiguratorScreenState
 
   @override
   void dispose() {
+    setConfiguratorOpenFlag(false);
     _anchorDateController.dispose();
     super.dispose();
   }

@@ -180,6 +180,9 @@
       var VAPID_PUBLIC_KEY = 'TU_VAPID_PUBLIC_KEY';
       var SUPABASE_URL = 'https://TU_PROYECTO.supabase.co';
       var SUPABASE_ANON_KEY = 'TU_SUPABASE_ANON_KEY';
+      // Se construye por partes para que el sed del despliegue sustituya solo
+      // la declaración y no esta comparación de diagnóstico.
+      var VAPID_PLACEHOLDER = 'TU_VAPID' + '_PUBLIC_KEY';
 
       var button = document.getElementById('mt-push-button');
       var modal = document.getElementById('mt-push-modal');
@@ -220,22 +223,30 @@
 
       // Valida VAPID_PUBLIC_KEY antes de suscribir: debe ser Base64URL y
       // decodificar a un punto P-256 sin comprimir (65 bytes, prefijo 0x04).
+      // Cada fallo indica el motivo exacto para diagnosticar desde iPhone.
       function vapidPublicKeyBytes() {
-        var key = (VAPID_PUBLIC_KEY || '').trim();
-        if (!key || key === 'TU_VAPID_PUBLIC_KEY') {
-          throw new Error('Falta configurar VAPID_PUBLIC_KEY antes de activar los avisos.');
+        var rawKey = (VAPID_PUBLIC_KEY == null) ? '' : String(VAPID_PUBLIC_KEY);
+        var key = rawKey.trim();
+        if (!key) {
+          throw new Error('VAPID_PUBLIC_KEY vacía: el HTML desplegado no recibió la clave.');
+        }
+        if (key === VAPID_PLACEHOLDER) {
+          throw new Error('VAPID_PUBLIC_KEY con placeholder presente (' + VAPID_PLACEHOLDER + '): la inyección del despliegue no se aplicó o el HTML está en caché.');
         }
         if (!/^[A-Za-z0-9_-]+={0,2}$/.test(key)) {
-          throw new Error('VAPID_PUBLIC_KEY no es una clave Base64URL válida.');
+          throw new Error('VAPID_PUBLIC_KEY con charset inválido: no es Base64URL (longitud ' + key.length + ').');
         }
         var bytes;
         try {
           bytes = urlBase64ToUint8Array(key);
         } catch (error) {
-          throw new Error('VAPID_PUBLIC_KEY no se pudo decodificar.');
+          throw new Error('VAPID_PUBLIC_KEY no se pudo decodificar como Base64URL.');
         }
-        if (bytes.length !== 65 || bytes[0] !== 0x04) {
-          throw new Error('VAPID_PUBLIC_KEY no contiene una clave pública P-256 válida.');
+        if (bytes.length !== 65) {
+          throw new Error('VAPID_PUBLIC_KEY con largo inválido: ' + bytes.length + ' bytes, se esperaban 65.');
+        }
+        if (bytes[0] !== 0x04) {
+          throw new Error('VAPID_PUBLIC_KEY con primer byte inválido: 0x' + bytes[0].toString(16) + ', se esperaba 0x04.');
         }
         return bytes;
       }
@@ -342,12 +353,27 @@
           : 'Activar avisos';
       }
 
-      // La app dibuja el configurador en canvas: su botón "Guardar jornada"
-      // solo es detectable si el usuario habilitó la semántica accesible.
+      // La app Flutter expone mt_configurator_open en window/localStorage
+      // mientras se muestra el configurador o editor de jornada.
+      function configuratorFlagActive() {
+        if (window.mt_configurator_open === true) {
+          return true;
+        }
+        try {
+          return localStorage.getItem('mt_configurator_open') === '1';
+        } catch (error) {
+          return false;
+        }
+      }
+
+      // Respaldo por si el flag faltara y la semántica accesible está activa.
       function configuratorSaveVisible() {
         var nodes = document.querySelectorAll('flt-semantics[aria-label]');
         for (var i = 0; i < nodes.length; i++) {
-          if (nodes[i].getAttribute('aria-label').indexOf('Guardar jornada') !== -1) {
+          var label = nodes[i].getAttribute('aria-label') || '';
+          if (label.indexOf('Guardar jornada') !== -1 ||
+              label.indexOf('Editar jornada') !== -1 ||
+              label.indexOf('Configura tu jornada') !== -1) {
             return true;
           }
         }
@@ -355,10 +381,23 @@
       }
 
       // El botón flotante solo se muestra cuando hay una jornada válida
-      // guardada por la app y el configurador no está mostrando su guardado.
+      // guardada por la app y el configurador no está en pantalla.
       function refreshPushButtonVisibility() {
-        var visible = readShiftConfig() !== null && !configuratorSaveVisible();
+        var visible = readShiftConfig() !== null &&
+          !configuratorFlagActive() &&
+          !configuratorSaveVisible();
         button.classList.toggle('mt-visible', visible);
+      }
+
+      // Reacciona a los cambios de semántica de Flutter sin esperar al sondeo.
+      if (window.MutationObserver && document.body) {
+        new MutationObserver(refreshPushButtonVisibility)
+          .observe(document.body, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ['aria-label']
+          });
       }
 
       function openModal() {

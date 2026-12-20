@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../core/platform/configurator_flag.dart';
 import '../features/calendar_view/presentation/calendar_screen.dart';
 import '../features/schedule_generator/presentation/pattern_configurator_screen.dart';
 import '../features/schedule_generator/presentation/schedule_controller.dart';
@@ -37,6 +38,9 @@ class _MiturnoAppState extends State<MiturnoApp> {
   @override
   void initState() {
     super.initState();
+    // Un flag residual de una sesión anterior no debe ocultar el botón de
+    // avisos: el configurador lo volverá a marcar si se muestra.
+    setConfiguratorOpenFlag(false);
     _controller = ScheduleController(
       patternRepository: widget.dependencies.patternRepository,
       overrideRepository: widget.dependencies.overrideRepository,
