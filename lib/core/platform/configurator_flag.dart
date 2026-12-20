@@ -8,3 +8,10 @@ import 'configurator_flag_stub.dart'
 /// nada.
 void setConfiguratorOpenFlag(bool isOpen) =>
     impl.setConfiguratorOpenFlag(isOpen);
+
+/// Publica en la plataforma si la pantalla de ajustes de avisos está visible.
+///
+/// `web/index.html` solo muestra el botón flotante de avisos mientras este flag
+/// está activo. En plataformas sin JavaScript no hace nada.
+void setNotificationsScreenOpenFlag(bool isOpen) =>
+    impl.setNotificationsScreenOpenFlag(isOpen);

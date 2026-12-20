@@ -108,6 +108,7 @@ class _PatternConfiguratorScreenState
     // Mientras el configurador/editor esté montado, el botón flotante de
     // avisos del Web se oculta para no tapar «Guardar jornada».
     setConfiguratorOpenFlag(true);
+    setNotificationsScreenOpenFlag(false);
     final initial = widget.initialPattern;
     _anchorDate = normalizeToUtcDate(
       initial?.anchorDate ?? widget.clock(),

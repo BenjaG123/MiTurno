@@ -353,52 +353,29 @@
           : 'Activar avisos';
       }
 
-      // La app Flutter expone mt_configurator_open en window/localStorage
-      // mientras se muestra el configurador o editor de jornada.
-      function configuratorFlagActive() {
-        if (window.mt_configurator_open === true) {
+      // La app Flutter expone mt_notifications_screen_open en
+      // window/localStorage solo mientras la pantalla de ajustes de avisos
+      // está visible.
+      function notificationsScreenFlagActive() {
+        if (window.mt_notifications_screen_open === true) {
           return true;
         }
         try {
-          return localStorage.getItem('mt_configurator_open') === '1';
+          return localStorage.getItem('mt_notifications_screen_open') === '1';
         } catch (error) {
           return false;
         }
       }
 
-      // Respaldo por si el flag faltara y la semántica accesible está activa.
-      function configuratorSaveVisible() {
-        var nodes = document.querySelectorAll('flt-semantics[aria-label]');
-        for (var i = 0; i < nodes.length; i++) {
-          var label = nodes[i].getAttribute('aria-label') || '';
-          if (label.indexOf('Guardar jornada') !== -1 ||
-              label.indexOf('Editar jornada') !== -1 ||
-              label.indexOf('Configura tu jornada') !== -1) {
-            return true;
-          }
-        }
-        return false;
-      }
-
-      // El botón flotante solo se muestra cuando hay una jornada válida
-      // guardada por la app y el configurador no está en pantalla.
+      // El botón flotante solo se muestra en la pantalla de notificaciones y
+      // cuando existe una jornada válida para construir shift_config.
       function refreshPushButtonVisibility() {
-        var visible = readShiftConfig() !== null &&
-          !configuratorFlagActive() &&
-          !configuratorSaveVisible();
+        var visible = notificationsScreenFlagActive() && readShiftConfig() !== null;
         button.classList.toggle('mt-visible', visible);
       }
 
-      // Reacciona a los cambios de semántica de Flutter sin esperar al sondeo.
-      if (window.MutationObserver && document.body) {
-        new MutationObserver(refreshPushButtonVisibility)
-          .observe(document.body, {
-            childList: true,
-            subtree: true,
-            attributes: true,
-            attributeFilter: ['aria-label']
-          });
-      }
+      // Dart emite este evento al abrir/cerrar la pantalla de notificaciones.
+      window.addEventListener('mt-screen-flag-changed', refreshPushButtonVisibility);
 
       function openModal() {
         refreshShiftStatus();
@@ -515,10 +492,6 @@
       refreshButton();
       refreshPushButtonVisibility();
       window.addEventListener('storage', refreshPushButtonVisibility);
-      // shared_preferences escribe en la misma pestaña, y eso no dispara
-      // "storage": se sondea para mostrar el botón en cuanto se guarda la
-      // jornada y ocultarlo si el configurador vuelve a mostrarse.
-      setInterval(refreshPushButtonVisibility, 1000);
     })();
   </script>
 </body>

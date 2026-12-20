@@ -41,6 +41,7 @@ class _MiturnoAppState extends State<MiturnoApp> {
     // Un flag residual de una sesión anterior no debe ocultar el botón de
     // avisos: el configurador lo volverá a marcar si se muestra.
     setConfiguratorOpenFlag(false);
+    setNotificationsScreenOpenFlag(false);
     _controller = ScheduleController(
       patternRepository: widget.dependencies.patternRepository,
       overrideRepository: widget.dependencies.overrideRepository,

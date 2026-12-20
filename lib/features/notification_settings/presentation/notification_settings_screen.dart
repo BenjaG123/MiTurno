@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../../core/notifications/notification_scheduler.dart';
+import '../../../core/platform/configurator_flag.dart';
 import '../domain/notification_coordinator.dart';
 import '../domain/notification_settings.dart';
 
@@ -43,8 +44,16 @@ class _NotificationSettingsScreenState
   @override
   void initState() {
     super.initState();
+    // Solo con esta pantalla visible se muestra el botón flotante de avisos.
+    setNotificationsScreenOpenFlag(true);
     // Carga no bloqueante: el coordinador nunca lanza y notifica al terminar.
     unawaited(_loadInitialState());
+  }
+
+  @override
+  void dispose() {
+    setNotificationsScreenOpenFlag(false);
+    super.dispose();
   }
 
   /// Carga las preferencias y refresca el permiso conocido.
